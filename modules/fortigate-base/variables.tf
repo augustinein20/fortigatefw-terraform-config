@@ -1,4 +1,3 @@
-
 variable "fw_name" {
   type = string
 }
