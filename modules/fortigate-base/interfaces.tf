@@ -1,3 +1,4 @@
+
 resource "fortios_system_interface" "interfaces" {
 
   for_each = var.interfaces
@@ -5,6 +6,8 @@ resource "fortios_system_interface" "interfaces" {
   vdom = var.vdom
 
   name = each.value.gui_interface
+
+  type = "physical"
 
   mode = "static"
 
