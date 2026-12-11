@@ -1,7 +1,5 @@
 variable "fw_name" {}
 
-variable "fw_gateway" {}
-
 variable "dns_primary" {}
 
 variable "dns_secondary" {}

@@ -1,5 +1,5 @@
-resource "fortios_system_global" "global" {
-
-  hostname = var.fw_name
-
-}
+#
+# Intentionally left empty.
+#
+# FortiGate Global settings are not managed initially.
+#
