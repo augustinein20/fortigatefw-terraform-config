@@ -1,3 +1,15 @@
+fw_name = "US-FW-1"
+
+fw_ip_address = "192.168.1.25"
+
+dns_primary = "8.8.8.8"
+
+dns_secondary = "1.1.1.1"
+
+ntp_server = "pool.ntp.org"
+
+session_timeout = 480
+
 interfaces = {
 
   port2 = {

@@ -2,7 +2,7 @@ resource "fortios_system_interface" "interfaces" {
 
   for_each = var.interfaces
 
-  vdom = "root"
+  vdom = var.vdom
 
   name = each.value.gui_interface
 
@@ -10,7 +10,7 @@ resource "fortios_system_interface" "interfaces" {
 
   ip = each.value.ip_cidr
 
-  allowaccess = "ping https ssh http"
+  allowaccess = "ping https ssh"
 
   alias = each.value.comment
 
