@@ -4,8 +4,14 @@ output "hostname" {
 
 }
 
-output "gateway" {
+output "dns_primary" {
 
-  value = var.fw_gateway
+  value = var.dns_primary
+
+}
+
+output "dns_secondary" {
+
+  value = var.dns_secondary
 
 }
