@@ -10,8 +10,6 @@ variable "fw_name" {}
 
 variable "fw_ip_address" {}
 
-variable "fw_gateway" {}
-
 variable "dns_primary" {}
 
 variable "dns_secondary" {}
