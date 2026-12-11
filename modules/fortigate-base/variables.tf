@@ -17,3 +17,7 @@ variable "interfaces" {
     comment       = string
   }))
 }
+
+variable "vdom" {
+  type = string
+}
