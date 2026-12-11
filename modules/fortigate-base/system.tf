@@ -15,10 +15,9 @@ resource "fortios_system_sessionttl" "ttl" {
   default = var.session_timeout
 }
 
-resource "fortios_system_ntpserver" "ntp1" {
+resource "fortios_system_ntp" "ntp" {
 
-  id = 1
+  ntpsync = "enable"
 
-  server = var.ntp_server
-
+  type = "custom"
 }
