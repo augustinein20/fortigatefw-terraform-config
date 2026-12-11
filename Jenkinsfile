@@ -2,15 +2,19 @@ pipeline {
 
     agent any
 
+    options {
+        buildDiscarder(logRotator(numToKeepStr: '20'))
+        disableConcurrentBuilds()
+    }
+
     triggers {
-
         pollSCM('H/2 * * * *')
-
     }
 
     environment {
 
         TF_IN_AUTOMATION = 'true'
+        TF_INPUT = 'false'
 
     }
 
@@ -19,9 +23,7 @@ pipeline {
         stage('Checkout') {
 
             steps {
-
                 checkout scm
-
             }
 
         }
@@ -32,7 +34,9 @@ pipeline {
 
                 dir('environments/us/us-fw-1') {
 
-                    sh 'terraform init'
+                    sh '''
+                    terraform init
+                    '''
 
                 }
 
@@ -46,7 +50,9 @@ pipeline {
 
                 dir('environments/us/us-fw-1') {
 
-                    sh 'terraform validate'
+                    sh '''
+                    terraform validate
+                    '''
 
                 }
 
@@ -76,7 +82,6 @@ pipeline {
 
                         sh '''
                         terraform plan \
-                        -var-file=terraform.tfvars \
                         -var="fortigate_username=$FORTIGATE_USERNAME" \
                         -var="fortigate_password=$FORTIGATE_PASSWORD" \
                         -out=tfplan
@@ -123,5 +128,23 @@ pipeline {
             }
 
         }
+
     }
+
+    post {
+
+        success {
+
+            echo 'FortiGate deployment completed successfully.'
+
+        }
+
+        failure {
+
+            echo 'FortiGate deployment failed.'
+
+        }
+
+    }
+
 }
