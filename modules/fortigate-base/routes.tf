@@ -1,3 +1,3 @@
 #
-# Route created manually during bootstrap.
+# Default route already configured manually
 #

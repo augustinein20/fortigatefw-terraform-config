@@ -1,12 +1,26 @@
-variable "fw_name" {}
+variable "fw_name" {
+  type = string
+}
 
-variable "dns_primary" {}
+variable "vdom" {
+  type = string
+}
 
-variable "dns_secondary" {}
+variable "dns_primary" {
+  type = string
+}
 
-variable "ntp_server" {}
+variable "dns_secondary" {
+  type = string
+}
 
-variable "session_timeout" {}
+variable "ntp_server" {
+  type = string
+}
+
+variable "session_timeout" {
+  type = number
+}
 
 variable "interfaces" {
   type = map(object({
@@ -14,8 +28,4 @@ variable "interfaces" {
     ip_cidr       = string
     comment       = string
   }))
-}
-
-variable "vdom" {
-  type = string
 }
