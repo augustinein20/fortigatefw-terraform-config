@@ -10,10 +10,11 @@ resource "fortios_system_settings" "settings" {
   central_nat = "enable"
 }
 
-resource "fortios_system_sessionttl" "ttl" {
-
-  default = var.session_timeout
-}
+# resource "fortios_system_sessionttl" "ttl" {
+#
+#   default = var.session_timeout
+#
+# }
 
 resource "fortios_system_ntp" "ntp" {
 
