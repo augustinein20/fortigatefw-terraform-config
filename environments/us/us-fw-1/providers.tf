@@ -8,7 +8,7 @@ terraform {
 
       source = "fortinetdev/fortios"
 
-      version = "~> 1.21"
+      version = "~> 1.26"
 
     }
   }

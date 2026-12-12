@@ -6,6 +6,8 @@ resource "fortios_system_interface" "interfaces" {
 
   name = each.value.gui_interface
 
+  type = "physical"
+
   mode = "static"
 
   ip = each.value.ip_cidr
